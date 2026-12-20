@@ -1,0 +1,34 @@
+# Persistent container data
+actual-data/
+caddy-data/
+caddy-config/
+
+# Local backup staging / offline backups
+backups/
+
+# Financial files, raw exports, and local scripts
+raw-bank-csvs/
+scripts/
+*.portfolio
+*.portfolio.*
+*.csv
+*.ofx
+*.qfx
+*.pdf
+*.sqlite
+*.sqlite3
+*.db
+
+# Secrets, environment files, certificates, and archives
+.env
+.env.*
+!.env.example
+*.crt
+*.key
+*.pem
+*.tar.gz
+*.zip
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+services:
+  actual-server:
+    image: actualbudget/actual-server:latest-alpine
+    container_name: actual-server
+    restart: unless-stopped
+    volumes:
+      - ./actual-data:/data
+    expose:
+      - "5006"
+    networks:
+      - finance-net
+
+  caddy:
+    image: caddy:alpine
+    container_name: actual-caddy
+    restart: unless-stopped
+    depends_on:
+      - actual-server
+    ports:
+      - "8443:8443"
+      - "8443:8443/udp"
+    environment:
+      - LAN_IP=${LAN_IP:-127.0.0.1}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config
+    networks:
+      - finance-net
+
+networks:
+  finance-net:
+    driver: bridge

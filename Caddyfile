@@ -1,0 +1,11 @@
+{
+	# Only listen on HTTPS port 8443; avoid binding port 80 for HTTP redirects
+	auto_https disable_redirects
+	# Browsers omit SNI for raw IP addresses; use the active LAN IP cert inside Docker
+	default_sni {$LAN_IP:127.0.0.1}
+}
+
+https://{$LAN_IP:127.0.0.1}:8443, https://localhost:8443 {
+	tls internal
+	reverse_proxy actual-server:5006
+}
